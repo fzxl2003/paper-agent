@@ -1,0 +1,11 @@
+services:
+  paper-agent:
+    build: .
+    container_name: paper-agent
+    ports:
+      - "8000:8000"
+      - "8501:8501"
+    volumes:
+      - ./data/config_chat:/app/data/config_chat
+      - ./data/library:/app/data/library
+    restart: unless-stopped
